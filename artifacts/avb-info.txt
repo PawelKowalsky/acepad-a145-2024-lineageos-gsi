@@ -1,0 +1,70 @@
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     576 bytes
+Auxiliary Block:          13568 bytes
+Public key (sha1):        9c73f9cca4088fa4fdab3abd2deadbed9e0dd1e8
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.2.0'
+Descriptors:
+    Chain Partition descriptor:
+      Partition Name:          boot
+      Rollback Index Location: 1
+      Public key (sha1):       a2e1f401f53930773a849f73c9951c4e0b2739e9
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vendor_boot
+      Rollback Index Location: 13
+      Public key (sha1):       7e6374c3e374768093731883091bbe16422fff72
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          dtbo
+      Rollback Index Location: 6
+      Public key (sha1):       a2e1f401f53930773a849f73c9951c4e0b2739e9
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system
+      Rollback Index Location: 2
+      Public key (sha1):       7f9a5ad8fca92bdd43d136809e3c45aa1a67693b
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system_ext
+      Rollback Index Location: 3
+      Public key (sha1):       84b95d738bbca6852f892e0aa84892d8e9f4c438
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_vendor
+      Rollback Index Location: 4
+      Public key (sha1):       008896e4d3f9f7cfbfa3496ba2a4b4a61475a97f
+########## vbmeta_system_a ##########
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     576 bytes
+Auxiliary Block:          1600 bytes
+Public key (sha1):        7f9a5ad8fca92bdd43d136809e3c45aa1a67693b
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.2.0'
+Descriptors:
+    Prop: com.android.build.system.fingerprint -> 'Acepad/A145/A145:12/SP1A.210812.016/SD100003:user/release-keys'
+    Prop: com.android.build.system.os_version -> '12'
+    Prop: com.android.build.system.security_patch -> '2022-10-05'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            658710528 bytes
+      Tree Offset:           658710528
+      Tree Size:             5193728 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            663904256
+      FEC size:              5251072 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  1260dbdd06e54523892e9e22cb79495ad69e9223e98399c08a5f476dadc6d477
+      Root Digest:           c3d3d17146bf9ffae6596bc5e0e3683d9966fba0056c52f61825bc49f678ac02
+      Flags:                 0
