@@ -102,7 +102,7 @@ minutes. Afterwards:
 
 ```
 $ adb devices
-A14520232312923   device   usb:1-11 product:lineage_arm64_bvN model:TrebleDroid_vanilla
+0123456789ABCDEF   device   usb:1-11 product:lineage_arm64_bvN model:TrebleDroid_vanilla
 
 $ adb shell getprop ro.build.version.release
 14
