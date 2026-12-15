@@ -59,3 +59,18 @@ spd_dump … exec partition_list parts.xml
   `verity 1` = write `0x00` to all six vbmeta partitions.
 * `w super file` writes `len(file)` bytes from offset 0, no erase. A 4 MB head file is
   enough to change metadata; a 670 MB file restores the stock system.
+
+## Upgrading to LineageOS 23.2 (Android 16) — pitfalls
+
+| Symptom | Cause / fix |
+|---|---|
+| write aborts with `libusb_control_transfer failed : LIBUSB_ERROR_IO`, device now shows `bcdDevice 2416` | the BROM was reached but the first FDL handshake broke; the device fell back to the secondary loader. Unplug, do the BROM key combination again — a watcher that arms on "device absent" retries automatically |
+| write script starts and finds `dev()=None` right away | the BROM window is short and the device may already have booted; wait for a fresh `0202` instead of polling once |
+| new `super` written, but the tablet stays on the boot animation | **format/wipe userdata** — LineageOS 23 cannot decrypt the userdata left by LineageOS 21. Everything on `/data` and `/sdcard` is lost |
+| `adb devices` → `no permissions (missing udev rules?)` after the upgrade | the device enumerates as **`1782:d001` ("Unisoc Phone")**, not `18d1:4ee8`. `sudo chmod 666 /dev/bus/usb/001/0xx`, restart `adb server` (as the desktop user, not root) |
+| `adb devices` → `unauthorized` | confirm the "Allow USB debugging?" dialog on the tablet. Note: running `adb` once as root starts a *root* adb server with a different key — kill it again (`sudo adb kill-server`) and use your user's server |
+| time shows `SST` / 06:50 right after the wipe | time zone reset to `Pacific/Midway`: `adb shell cmd alarm set-timezone Europe/Berlin && adb shell settings put global auto_time_zone 1` |
+| `md5` of the 4 MB head no longer matches after composition | expected — extent 0 starts at 1,048,576, inside the 4 MB file. Compare only the first 1 MB (metadata zone), or compare the metadata slot (65,536 bytes at 12,288) |
+| read-back after `w super` compared against the *old* `super_meta_new_pad.bin` fails | use the metadata slot of the **new** head (`super_meta_new23_pad.bin`, md5 `2b0d1e7f…`) |
+| image larger than the LineageOS 21 GSI (e.g. 2.73 GB vs 2.55 GB) | `system_a` capacity is 2,549,448,704 bytes after doc 05. Add another extent: `scripts/lp_extents.py super_head_new.bin --extend-to <bytes> --out new_head.bin` |
+| `adb root` unavailable on Android 16 GSI (`ro.debuggable=0`) | expected for this VANILLA build — use the host-side BROM/`spd_dump` route for anything privileged |

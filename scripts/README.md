@@ -11,6 +11,10 @@ Python 3 helpers used by the guides in `docs/`. Standard library only (no pip in
 | `dump_super.py` | read the used 2,869 MB of `super` in resumable 256 MB chunks via `spd_dump` | docs/06 |
 | `build_super.py` | assemble `super_new.img` (5,872,025,600 B) from the dumped chunks + GSI | docs/06 |
 | `verify_super.py` | sanity checks of `super_new.img` before flashing | docs/06 |
+| `lp_extents.py` | print all partitions/extents of a head dump; `--extend-to BYTES` adds another extent to `system_a` (any number of extents) and rewrites all slots | docs/09 |
+| `compose_super_update.py` | compose a new full `super` image for a GSI update: new head at 0, slices of the new GSI into the `system_a` extents, rest taken from the previous working image | docs/09 |
+| `verify_gsi_in_super.py` | check composed image: metadata zone vs head, ext4 magic, and md5 of the concatenated extents vs the GSI image | docs/09 |
+| `write_super_watcher.py` | wait for a fresh BootROM (0202), run `spd_dump w super <image>`, read back a metadata slot and compare its md5 | docs/09 |
 
 These scripts drive external tools that are **not** included here (download them from
 their authors, see README "Credits"):

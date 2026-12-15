@@ -1,15 +1,18 @@
-# LineageOS 21 (Android 14) on the Acepad A145-2024
+# LineageOS (Android 14 → 16) on the Acepad A145-2024
 
-A complete, tested procedure to replace the stock Android 12 with a **LineageOS 21
-GSI (Android 14, arm64)** on the **Acepad A145-2024** tablet (Unisoc SC9863A).
+A complete, tested procedure to replace the stock Android 12 with a **LineageOS GSI
+(arm64)** on the **Acepad A145-2024** tablet (Unisoc SC9863A).
 
 The device ships with a locked bootloader and no official firmware downloads.
 This guide shows how the bootloader is unlocked with the Unisoc BootROM exploit
 (CVE-2022-38694), how the dynamic `super` partition is resized, and how the GSI is
 flashed and booted. Every command in `docs/` was executed on real hardware.
 
-> **Result:** LineageOS 21.0-20261109-UNOFFICIAL-arm64_bvN boots to the lock screen,
-> `sys.boot_completed=1`, verified boot state `orange`, bootloader unlocked.
+> **Result:** unlocked bootloader (`verifiedbootstate=orange`), `verity 0`.
+> LineageOS 21 (Android 14) booted first (`21.0-20261109`, patch 2026-11-01);
+> the device was later upgraded to **LineageOS 23.2 (Android 16 QPR2)** —
+> `23.2-20260524-VANILLA-EXT4-GSI`, `sys.boot_completed=1`, see
+> [docs/09](docs/09-upgrade-lineageos-23.md) (userdata wipe required on the upgrade).
 
 ---
 
@@ -39,9 +42,12 @@ flashed and booted. Every command in `docs/` was executed on real hardware.
   warning at every boot.
 * After unlocking, **Play Integrity / SafetyNet fails** and Google apps are not
   preinstalled (the GSI is a vanilla `bvN` build).
-* The system security patch level is current (GSI from Nov 2026), but the **vendor
-  partition (2022-10-05) and kernel (5.4.161, Jun 2023) stay at the old stock level** —
-  a GSI can only replace `system`.
+* The system security patch level follows the GSI build (LineageOS 21 build 20261109 →
+  patch 2026-11-01; LineageOS 23.2 build 20260524 → patch 2026-05-01 — check the build
+  date, a newer Android version is not always a newer patch). The **vendor partition
+  (stock Android 12, 2022-10-05) and kernel (5.4.161, Jun 2023) stay at the old stock
+  level** — a GSI can only replace `system`, and no newer vendor/kernel exists.
+  See [docs/09](docs/09-upgrade-lineageos-23.md#security-status-december-2026).
 * These steps were verified on one device. Different white-label tablets on the same
   SoC can share the model name with different panels/touch controllers. Flashing a
   foreign `super` would hit those differences; this guide deliberately keeps
@@ -72,6 +78,7 @@ flashed and booted. Every command in `docs/` was executed on real hardware.
 | 4 | **Unlock the bootloader** (`gen_spl-unlock`, `spl-unlock.bin`, `misc-wipe`) | [docs/04](docs/04-bootloader-unlock.md) |
 | 5 | Build `super_new.img` (GSI in the two extents) and write it | [docs/06](docs/06-install-gsi.md) |
 | 6 | `verity 0` → reboot → LineageOS 21 | [docs/06](docs/06-install-gsi.md) |
+| 7 | Upgrade to **LineageOS 23.2 (Android 16)**: a third extent for `system_a`, new `super` image, flash, **userdata wipe** | [docs/09](docs/09-upgrade-lineageos-23.md) |
 
 Background, analysis and exact numbers:
 
@@ -79,6 +86,7 @@ Background, analysis and exact numbers:
 * [docs/02-partition-layout.md](docs/02-partition-layout.md) — partition table and `super` extents
 * [docs/03-avb-analysis.md](docs/03-avb-analysis.md) — AVB chain, keys, why a locked device refuses the GSI
 * [docs/08-troubleshooting.md](docs/08-troubleshooting.md) — every pitfall we hit, with the symptom
+* [docs/09-upgrade-lineageos-23.md](docs/09-upgrade-lineageos-23.md) — Android 16 upgrade, security status and limits (vendor/kernel frozen at 2022/2023), newer GSI options
 
 ---
 
