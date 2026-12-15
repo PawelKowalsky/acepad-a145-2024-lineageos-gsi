@@ -4,6 +4,12 @@ This chapter continues from [06](06-install-gsi.md). It assumes the bootloader i
 unlocked, `verity 0` is already written to `vbmeta` and a working LineageOS 21 GSI
 sits in `super`.
 
+
+> **Later chapters:** [10](10-lineageos-23-gapps.md) — the GApps variant (six extents);
+> [11](11-android-17-attempts.md) — Android 17 / LineageOS 24.0 does not boot here;
+> [12](12-root-and-avb-signing.md) — root attempts and AVB signing;
+> [13](13-download-firmware.md) — firmware download.
+
 Tested with:
 
 | | |

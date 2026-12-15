@@ -15,6 +15,7 @@ Python 3 helpers used by the guides in `docs/`. Standard library only (no pip in
 | `compose_super_update.py` | compose a new full `super` image for a GSI update: new head at 0, slices of the new GSI into the `system_a` extents, rest taken from the previous working image | docs/09 |
 | `verify_gsi_in_super.py` | check composed image: metadata zone vs head, ext4 magic, and md5 of the concatenated extents vs the GSI image | docs/09 |
 | `write_super_watcher.py` | wait for a fresh BootROM (0202), run `spd_dump w super <image>`, read back a metadata slot and compare its md5 | docs/09 |
+| `reassemble_release.py` | join the three release parts (`super_new23g.img.part0..2`) into `super_new23g.img` and verify size + sha256 | docs/13 |
 
 These scripts drive external tools that are **not** included here (download them from
 their authors, see README "Credits"):

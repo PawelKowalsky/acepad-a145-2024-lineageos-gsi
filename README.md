@@ -8,11 +8,20 @@ This guide shows how the bootloader is unlocked with the Unisoc BootROM exploit
 (CVE-2022-38694), how the dynamic `super` partition is resized, and how the GSI is
 flashed and booted. Every command in `docs/` was executed on real hardware.
 
-> **Result:** unlocked bootloader (`verifiedbootstate=orange`), `verity 0`.
+> **Result:** unlocked bootloader, `verity 0`.
 > LineageOS 21 (Android 14) booted first (`21.0-20261109`, patch 2026-11-01);
-> the device was later upgraded to **LineageOS 23.2 (Android 16 QPR2)** —
-> `23.2-20260524-VANILLA-EXT4-GSI`, `sys.boot_completed=1`, see
-> [docs/09](docs/09-upgrade-lineageos-23.md) (userdata wipe required on the upgrade).
+> then **LineageOS 23.2 (Android 16 QPR2)** — vanilla (`23.2-20260524-VANILLA-EXT4-GSI`,
+> [docs/09](docs/09-upgrade-lineageos-23.md)) and finally **with GApps**
+> (`23.2-20260524-GAPPS-EXT4-GSI`, Play Store + Play services, 6 extents,
+> [docs/10](docs/10-lineageos-23-gapps.md)). `sys.boot_completed=1`.
+>
+> **Firmware download:** the finished `super_new23g.img` (split into <2 GiB parts) and
+> the signed stock boot are attached to the
+> [release](https://github.com/PawelKowalsky/acepad-a145-2024-lineageos-gsi/releases/tag/v1.0-lineageos-23.2-gapps) —
+> instructions in [docs/13](docs/13-download-firmware.md).
+> Android 17 (LineageOS 24.0) does **not** boot on this vendor (two builds tested):
+> [docs/11](docs/11-android-17-attempts.md). Root (Magisk) was attempted and is still
+> open: [docs/12](docs/12-root-and-avb-signing.md).
 
 ---
 
@@ -40,8 +49,10 @@ flashed and booted. Every command in `docs/` was executed on real hardware.
   way back. Do them and keep them somewhere safe.
 * Unlocking the bootloader **wipes all user data** and shows the "bootloader unlocked"
   warning at every boot.
-* After unlocking, **Play Integrity / SafetyNet fails** and Google apps are not
-  preinstalled (the GSI is a vanilla `bvN` build).
+* After unlocking, **Play Integrity / SafetyNet fails** (the bootloader stays unlocked).
+  The vanilla GSI comes without Google apps; the GAPPS build in
+  [docs/10](docs/10-lineageos-23-gapps.md) includes Play Store and Play services.
+  Root is not available yet ([docs/12](docs/12-root-and-avb-signing.md)).
 * The system security patch level follows the GSI build (LineageOS 21 build 20261109 →
   patch 2026-11-01; LineageOS 23.2 build 20260524 → patch 2026-05-01 — check the build
   date, a newer Android version is not always a newer patch). The **vendor partition
@@ -79,6 +90,9 @@ flashed and booted. Every command in `docs/` was executed on real hardware.
 | 5 | Build `super_new.img` (GSI in the two extents) and write it | [docs/06](docs/06-install-gsi.md) |
 | 6 | `verity 0` → reboot → LineageOS 21 | [docs/06](docs/06-install-gsi.md) |
 | 7 | Upgrade to **LineageOS 23.2 (Android 16)**: a third extent for `system_a`, new `super` image, flash, **userdata wipe** | [docs/09](docs/09-upgrade-lineageos-23.md) |
+| 8 | **GApps** variant of 23.2: `system_a` grows to **six extents**; flash; the finished image is in the release | [docs/10](docs/10-lineageos-23-gapps.md) · [docs/13](docs/13-download-firmware.md) |
+| — | Android 17 (LineageOS 24.0) tested — does not boot on this vendor (control test: metadata/4 extents are fine) | [docs/11](docs/11-android-17-attempts.md) |
+| — | Root attempts (Magisk v31.1 / v28.1 / v26.4), AVB signing with the TomKing062 test keys, 64 MiB footer pitfall | [docs/12](docs/12-root-and-avb-signing.md) |
 
 Background, analysis and exact numbers:
 
@@ -87,6 +101,10 @@ Background, analysis and exact numbers:
 * [docs/03-avb-analysis.md](docs/03-avb-analysis.md) — AVB chain, keys, why a locked device refuses the GSI
 * [docs/08-troubleshooting.md](docs/08-troubleshooting.md) — every pitfall we hit, with the symptom
 * [docs/09-upgrade-lineageos-23.md](docs/09-upgrade-lineageos-23.md) — Android 16 upgrade, security status and limits (vendor/kernel frozen at 2022/2023), newer GSI options
+* [docs/10-lineageos-23-gapps.md](docs/10-lineageos-23-gapps.md) — GApps build, six extents, post-install settings
+* [docs/11-android-17-attempts.md](docs/11-android-17-attempts.md) — Android 17 / LineageOS 24.0: two builds, control test, BCB wipe
+* [docs/12-root-and-avb-signing.md](docs/12-root-and-avb-signing.md) — Magisk attempts, AVB header facts, `avbtool` re-sign recipe, `uboot_log`
+* [docs/13-download-firmware.md](docs/13-download-firmware.md) — release assets, reassembly, checksums, flash recipe
 
 ---
 
